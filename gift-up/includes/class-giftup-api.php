@@ -208,6 +208,21 @@ class GiftUp_API
     }
     
     /**
+    * Determing if the API key is paused
+    *
+    * @return  string
+    */
+    public function is_api_key_paused( $api_key = null ) {
+        $response = $this->invoke( '/ping', 'GET', null, $api_key );
+        
+        if ( $response->success == false ) {
+            return $response->code == 403 && str_contains( strtolower( (string)$response->body ), 'paused' );
+        }
+        
+        return false;
+    }
+    
+    /**
     * Get the company name
     *
     * @return  string

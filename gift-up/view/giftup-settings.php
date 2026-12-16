@@ -22,11 +22,19 @@
   
   <?php if ( strlen($giftup_company_id) > 0 ): ?>
 
-    <?php if ( !$giftup_company ): ?>
+    <?php if ( $giftup_api_key_paused ): ?>
+
+      <div class="notice notice-error" style="margin-top: 1rem">
+        <h3 style="color: #dc3232">Your Gift Up API key has been paused due to inactivity</h1>
+        <p>For your account security, your Gift Up API key has been paused due to inacvivity, and this plugin can no longer read data from your Gift Up account until is is un-paused.</p>
+        <p><a href="<?php echo esc_attr($giftup_dashboard_root) ?>/integrations/api-keys" target="_blank" class="button button-primary"><?php _e('Un-pause your API key in Gift Up') ?></a></p>
+      </div>
+
+    <?php elseif ( !$giftup_company ): ?>
 
       <div class="notice notice-error" style="margin-top: 1rem">
         <h3 style="color: #dc3232">Gift Up account disconnected</h1>
-        <p>If looks like you have revoked your Gift Up API key inside of Gift Up and this plugin can no longer read data from your Gift Up account</p>
+        <p>It looks like you have revoked your Gift Up API key inside of Gift Up and this plugin can no longer read data from your Gift Up account</p>
         <ol>
           <li>Login to your Gift Up account and <a href="<?php echo esc_attr($giftup_dashboard_root) ?>/installation/wordpress" target="_blank">get your API key</a></li>
           <li>
@@ -81,7 +89,7 @@
 
     <?php endif; ?>
 
-    <?php if ( $woocommerce_installed ): ?>
+    <?php if ( $giftup_api_key_paused == false && $woocommerce_installed ): ?>
 
       <p>&nbsp;</p>
       <hr>
@@ -229,7 +237,7 @@
     <p>&nbsp;</p>
 
     <h3 class="giftup-settings-top-header"><?php echo _e('Disconnect Gift Up') ?></h3>
-    <p>This will disconnect your Gift Up account (<?php echo esc_html($giftup_company['name']) ?>) from WordPress, meaning you will no longer be able to sell gift cards online.</p>
+    <p>This will disconnect your Gift Up account from WordPress, meaning you will no longer be able to sell gift cards online.</p>
     <form class="form-table" name="giftup_form" id="giftup_general_settings_form" method="POST" action="<?php echo esc_attr($_SERVER['REQUEST_URI']); ?>" onsubmit="if (confirm('Disconnect Gift Up from wordpress? This means you\'ll no longer be able to sell gift cards on your website.')) { return true; } else { return false; }">
       <?php wp_nonce_field('giftup_api_key','giftup_api_key_nonce'); ?>
 

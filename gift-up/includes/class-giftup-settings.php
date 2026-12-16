@@ -89,9 +89,14 @@ class GiftUp_Settings
         $giftup_dashboard_root = GiftUp()->api->dashboard_root();
         $giftup_api_key = GiftUp()->options->get_api_key();
         $giftup_company_id = GiftUp()->options->get_company_id();
+        $giftup_api_key_paused = false;
 
         if ( $giftup_api_key ) {
             $giftup_company = GiftUp()->api->get_company();
+
+            if (!$giftup_company) {
+                $giftup_api_key_paused = GiftUp()->api->is_api_key_paused();
+            }
         }
 
         $current_user = wp_get_current_user();
